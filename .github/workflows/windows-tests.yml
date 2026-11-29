@@ -1,0 +1,17 @@
+name: Windows fixture tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run HerdWP regression fixtures
+        shell: powershell
+        run: |
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File herdwp.ps1 selftest
+          if ($LASTEXITCODE -ne 0) { throw "Regression checks failed" }

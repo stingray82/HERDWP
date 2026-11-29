@@ -1,0 +1,36 @@
+herdwp.conf.json
+.env
+.env.*
+*.sql
+*.log
+*.zip
+wp-config.php
+
+herdwp.conf*.json.bak-*
+herdwp.conf*.json.tmp-*
+private.json
+*.json.bak-*
+*.json.tmp-*
+
+# Private configuration variants (only example is public)
+herdwp*.json
+!herdwp.conf.example.json
+!herdwp.project.schema.json
+!herdwp.project.json
+*.phar
+*.pem
+*.key
+*.pfx
+private.php
+/dist/
+
+# Additional local artifacts (keep all private files outside checkout)
+*.zip.sha256
+*.bak
+*.tmp
+.herdwp-managed
+/backups/
+/core-cache/
+/package-cache/
+/package-vault/
+/tools/

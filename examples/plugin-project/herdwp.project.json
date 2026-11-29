@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "wordpress": {
+    "version": "latest",
+    "locale": "en_US"
+  },
+  "php": "8.4",
+  "database": {
+    "engine": "mysql",
+    "version": "8.4",
+    "tablePrefix": "wp_"
+  },
+  "environment": {
+    "https": true,
+    "debug": true,
+    "permalinks": "/%postname%/"
+  },
+  "packages": [
+    {
+      "kind": "plugin",
+      "slug": "example-plugin",
+      "entry": "example-plugin/example-plugin.php",
+      "version": "dev",
+      "active": true,
+      "source": "project",
+      "sourcePath": ".",
+      "sourceFiles": [
+        "example-plugin.php",
+        "includes"
+      ]
+    }
+  ],
+  "testing": {
+    "matrix": {
+      "wordpress": [
+        "latest",
+        "beta"
+      ],
+      "php": [
+        "8.4"
+      ]
+    },
+    "checks": [
+      "core-installed",
+      "php-version",
+      "plugin-active",
+      "php-syntax",
+      "bootstrap",
+      "debug-log"
+    ],
+    "scripts": [
+      "tests/smoke.php"
+    ]
+  }
+}

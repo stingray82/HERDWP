@@ -1,0 +1,79 @@
+{
+  "herdRoot": "%USERPROFILE%\\Herd",
+  "wpCliPhar": "C:\\Tools\\wp-cli.phar",
+  "tld": "test",
+  "database": {
+    "host": "127.0.0.1",
+    "port": 3307,
+    "user": "root",
+    "password": ""
+  },
+  "admin": {
+    "user": "admin",
+    "password": "CHANGE-ME",
+    "email": "you@example.com"
+  },
+  "wordpressVersion": "latest",
+  "locale": "en_GB",
+  "tablePrefix": "wp_",
+  "https": true,
+  "debug": true,
+  "cleanContent": true,
+  "openBrowser": true,
+  "cacheDirectory": "%LOCALAPPDATA%\\HerdWP\\core-cache",
+  "bundleDirectory": "bundles",
+  "defaultBundle": "basic-wordpress-install",
+  "backupDirectory": "%LOCALAPPDATA%\\HerdWP\\backups",
+  "packageCacheDirectory": "%LOCALAPPDATA%\\HerdWP\\package-cache",
+  "autoLogin": false,
+  "mysqlPath": "",
+  "mysqldumpPath": "",
+  "compressBackups": false,
+  "phpVersion": "",
+  "outputRedaction": {
+    "enabled": false,
+    "replacements": [
+      {
+        "find": "domain.com",
+        "replace": "example.com"
+      },
+      {
+        "find": "YOUR_PRIVATE_DOWNLOAD_KEY",
+        "replace": "[hidden]"
+      }
+    ]
+  },
+  "packageVaultDirectory": "%LOCALAPPDATA%\\HerdWP\\package-vault",
+  "localPackageSources": {
+    "enabled": false,
+    "fallbackToRemote": false,
+    "mappings": [
+      {
+        "urlPrefix": "https://example.com/plugin-updates/custom-packages/",
+        "localDirectory": "D:\\Packages"
+      }
+    ]
+  },
+  "projects": {
+    "defaultPackMode": "manifest",
+    "defaultUnpackMode": "locked",
+    "generateGitignore": true,
+    "privatePackages": {}
+  },
+  "testing": {
+    "checks": [
+      "core-installed",
+      "php-version",
+      "plugin-active",
+      "php-syntax",
+      "bootstrap",
+      "debug-log"
+    ],
+    "maxEnvironments": 12,
+    "cleanupOnSuccess": false
+  },
+  "localHttps": {
+    "trustHerdCA": true,
+    "caCertificate": "%USERPROFILE%\\.config\\herd\\config\\valet\\CA\\LaravelValetCASelfSigned.crt"
+  }
+}
