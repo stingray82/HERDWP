@@ -1,7 +1,11 @@
 <?php
 // Local database provisioning only. No web endpoint is needed.
 try {
-    $c = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    $input = stream_get_contents(STDIN);
+    if (str_starts_with($input, "\xEF\xBB\xBF")) {
+        $input = substr($input, 3);
+    }
+    $c = json_decode($input, true, 512, JSON_THROW_ON_ERROR);
     if ($c['host'] !== '127.0.0.1' || !preg_match('/^wp_[a-z0-9_]{1,61}$/D', $c['name'])) {
         throw new RuntimeException('Invalid local database configuration.');
     }
