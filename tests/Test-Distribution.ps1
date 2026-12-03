@@ -36,3 +36,17 @@ try {
     $oldPath=$env:PATH
     try { $env:PATH=$tmp+';'+$oldPath; Assert (@(FindSetupPhars (Join-Path $tmp 'missing.phar')) -contains $phar) 'PHAR discovered on PATH' } finally { $env:PATH=$oldPath }
 } finally { Remove-Item -LiteralPath $tmp -Recurse -Force }
+
+. (Join-Path $root 'release-selection.ps1')
+$releases=@(
+    [pscustomobject]@{tag_name='v0.9.10';draft=$false;prerelease=$true}
+    [pscustomobject]@{tag_name='v0.9.8';draft=$false;prerelease=$true}
+    [pscustomobject]@{tag_name='v0.9.7';draft=$false;prerelease=$false}
+    [pscustomobject]@{tag_name='v9.0.0';draft=$true;prerelease=$false}
+    [pscustomobject]@{tag_name='v99.0.0-rc.1';draft=$false;prerelease=$true}
+)
+Assert ((SelectHerdWPRelease $releases).tag_name -eq 'v0.9.7') 'Stable selection excludes prereleases and drafts'
+Assert ((SelectHerdWPRelease $releases -AllowPrerelease).tag_name -eq 'v0.9.10') 'Opt-in selects highest numeric published version'
+Assert ((SelectHerdWPRelease @($releases[0],$releases[2]) -AllowPrerelease).tag_name -eq 'v0.9.10') 'Opt-in includes both release channels'
+$rejected=$false; try { $null=SelectHerdWPRelease @($releases[0]) } catch { $rejected=$true }
+Assert $rejected 'Stable selection refuses preview-only list'

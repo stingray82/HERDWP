@@ -1,7 +1,9 @@
 # HerdWP release bootstrap. Supports Windows PowerShell 5.1.
 [CmdletBinding()]
-param([ValidatePattern('^v\d+\.\d+\.\d+(?:\.\d+)?$')][string]$Version,[switch]$Check,[switch]$SkipSetup,[switch]$Uninstall)
+param([ValidatePattern('^v\d+\.\d+\.\d+(?:\.\d+)?$')][string]$Version,[switch]$Check,[switch]$SkipSetup,[switch]$Uninstall,[switch]$AllowPrerelease)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'release-selection.ps1')
+if ($Uninstall -and ($Check -or $Version -or $AllowPrerelease)) { throw 'Uninstall cannot be combined with release selection or check.' }
 $homeDir=Join-Path $env:LOCALAPPDATA 'HerdWP'
 $bin=Join-Path $homeDir 'bin'
 $marker=Join-Path $bin '.herdwp-managed'
@@ -29,9 +31,21 @@ if ($Uninstall) {
 }
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $api='https://api.github.com/repos/stingray82/HERDWP/releases/'
-$release=Invoke-RestMethod -Uri ($api+$(if ($Version) { 'tags/'+$Version } else { 'latest' })) -Headers @{'User-Agent'='HerdWP-installer'}
+$headers=@{'User-Agent'='HerdWP-installer'}
+if ($Version) {
+    $release=Invoke-RestMethod -Uri ($api+'tags/'+$Version) -Headers $headers
+} elseif ($AllowPrerelease) {
+    $releases=@(); $page=1
+    do {
+        $batch=@(Invoke-RestMethod -Uri ($api.TrimEnd('/')+"?per_page=100&page=$page") -Headers $headers | ForEach-Object { $_ })
+        $releases+= $batch; $page++
+    } while ($batch.Count -eq 100)
+    $release=SelectHerdWPRelease $releases -AllowPrerelease
+} else {
+    $release=Invoke-RestMethod -Uri ($api+'latest') -Headers $headers
+}
 $tag=[string]$release.tag_name
-if ($tag -notmatch '^v\d+\.\d+\.\d+(?:\.\d+)?$' -or $release.draft -or (!$Version -and $release.prerelease)) { throw 'Invalid release.' }
+if ($tag -cnotmatch '^v\d+\.\d+\.\d+(?:\.\d+)?$' -or $release.draft -or ($Version -and $tag -cne $Version) -or (!$Version -and !$AllowPrerelease -and $release.prerelease)) { throw 'Invalid release.' }
 $name="HerdWP-$tag.zip"
 $installed=if (Test-Path -LiteralPath (Join-Path $bin 'VERSION')) { (Get-Content -LiteralPath (Join-Path $bin 'VERSION') -Raw).Trim() } else { '' }
 Write-Host "Installed: $installed | Release: $tag"

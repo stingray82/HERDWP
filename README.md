@@ -2,7 +2,7 @@
 
 Native Windows WordPress development toolkit powered by Laravel Herd.
 
-**Status:** v0.9.7 development candidate; not yet a public stable release.
+**Status:** v0.9.8 development candidate; not yet a public stable release.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ irm https://raw.githubusercontent.com/stingray82/HERDWP/main/install.ps1 | iex
 
 For testing an explicitly published prerelease, use the downloaded or checkout installer with `-Version v0.9.7 -SkipSetup`. The default installer selects the latest stable release, not prereleases. Checksums detect mismatches but are not independent signatures.
 
-Managed installations support `herdwp self-update -Check`, `herdwp self-update` and `herdwp uninstall`. The latter retains configuration, tools, sites, databases and backups. Source checkouts update through Git instead. Never keep private files in managed `bin`.
+Managed installations support `herdwp self-update -Check`, `herdwp self-update` and `herdwp uninstall`. Starting with v0.9.8, add `-AllowPrerelease` to self-update or its check to opt into published previews for that invocation only. The latter retains configuration, tools, sites, databases and backups. Source checkouts update through Git instead. Never keep private files in managed `bin`.
 
 ## Documentation
 

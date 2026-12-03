@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.8 (update acceptance prerelease)
+
+- Explicit `self-update -AllowPrerelease` opt-in, including `-Check`; stable remains the default.
+- Select the highest numeric published release on opt-in; exclude drafts and unsupported tags.
+- Add release selection fixtures and update acceptance instructions.
+- No changes to WordPress provisioning, database, backup or project engines.
+
 ## v0.9.7 (prerelease candidate)
 
 - Add current user guides, contribution and security policies, and release acceptance checklist.

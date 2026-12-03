@@ -52,13 +52,14 @@ param(
 if ($Version -or $Site -eq 'version') { Write-Host ('HerdWP ' + (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'VERSION') -Raw).Trim()); return }
 if ($Help -or $Site -in @('help','--help','/?')) {
     Write-Host @'
-HerdWP v0.9.7 - WordPress development manager for Laravel Herd
+HerdWP v0.9.8 - WordPress development manager for Laravel Herd
 
 INSTALLATION
   herdwp setup [-Config <path>]       Create private configuration
   herdwp --version                    Show version
   herdwp self-update -Check           Check managed release
   herdwp self-update                  Update managed installation
+  herdwp self-update -AllowPrerelease  Opt in to preview releases (also with -Check)
   herdwp uninstall                    Remove managed application only
 
 CREATE SITES
@@ -291,7 +292,7 @@ try {
     if ($Site -in @('self-update','uninstall')) {
         $managed=Join-Path $env:LOCALAPPDATA 'HerdWP\bin'
         if ($PSScriptRoot -ine $managed -or !(Test-Path -LiteralPath (Join-Path $managed '.herdwp-managed'))) { throw 'This is a source checkout/custom installation. Use Git or the release ZIP instead.' }
-        & (Join-Path $PSScriptRoot 'install.ps1') -Check:$Check -SkipSetup -Uninstall:($Site -eq 'uninstall'); return
+        & (Join-Path $PSScriptRoot 'install.ps1') -Check:$Check -SkipSetup -AllowPrerelease:$AllowPrerelease -Uninstall:($Site -eq 'uninstall'); return
     }
     if ($Check) { throw '-Check requires self-update.' }
     if ($Site -eq 'selftest' -and !$Full -and !$UpgradeConfig) { RunRegression; return }
