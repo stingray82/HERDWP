@@ -2,7 +2,7 @@
 
 Native Windows WordPress development toolkit powered by Laravel Herd.
 
-**Status:** v0.9.8 development candidate; not yet a public stable release.
+**Status:** v0.9.9 source distribution; provided as-is for local development.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Native Windows WordPress development toolkit powered by Laravel Herd.
 
 ## Run from source
 
-Open PowerShell in your Git checkout. Keep configuration outside Git.
+Clone the repository or download and extract the source ZIP to a folder of your choice. Open PowerShell in that folder. Keep configuration outside Git.
 
 ```powershell
 .\herdwp.cmd --version
@@ -25,27 +25,9 @@ Open PowerShell in your Git checkout. Keep configuration outside Git.
 
 If you already have a configuration, skip setup and specify `-Config` or set `HERDWP_CONFIG` to its absolute path. The default per-user configuration is `%LOCALAPPDATA%\HerdWP\herdwp.conf.json`. Existing adjacent configuration is still supported when no per-user file is found. Setup lists detected classic SQL ports (manual port entry is always available), discovers existing PHAR files on PATH, and allows retrying database, administrator and WP-CLI selection. Type `DOWNLOAD` to test the verified official PHAR download. Setup offers to run doctor after writing configuration.
 
-## Managed installation (after release assets are published)
+## Manual updates and removal
 
-The installer installs into `%LOCALAPPDATA%\HerdWP\bin`, adds the directory to your user PATH, and starts setup if no private configuration exists. It does not install Herd or a database service. Open a fresh terminal afterwards.
-
-Inspect the script before executing it:
-
-```powershell
-Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/stingray82/HERDWP/main/install.ps1 -OutFile "$env:TEMP\herdwp-install.ps1"
-notepad "$env:TEMP\herdwp-install.ps1"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\herdwp-install.ps1"
-```
-
-For a trusted stable release, the compact alternative is:
-
-```powershell
-irm https://raw.githubusercontent.com/stingray82/HERDWP/main/install.ps1 | iex
-```
-
-For testing an explicitly published prerelease, use the downloaded or checkout installer with `-Version v0.9.7 -SkipSetup`. The default installer selects the latest stable release, not prereleases. Checksums detect mismatches but are not independent signatures.
-
-Managed installations support `herdwp self-update -Check`, `herdwp self-update` and `herdwp uninstall`. Starting with v0.9.8, add `-AllowPrerelease` to self-update or its check to opt into published previews for that invocation only. The latter retains configuration, tools, sites, databases and backups. Source checkouts update through Git instead. Never keep private files in managed `bin`.
+Use Git pull in a checkout, or extract the newer ZIP into a fresh application folder. Keep private configuration, custom bundles, backups and caches outside the application directory. Optionally add the application folder to your user PATH yourself. To remove the application, remove that folder and its PATH entry; leave sites, databases, configuration and backups untouched. There is no remote installer or automatic application updater.
 
 ## Documentation
 
@@ -61,4 +43,4 @@ Managed installations support `herdwp self-update -Check`, `herdwp self-update` 
 - [Release process](RELEASING.md)
 - [Security](SECURITY.md)
 
-HerdWP is distributed with a proposed MIT licence; owner approval and provenance confirmation are release gates. See [third-party notices](THIRD-PARTY.md), [contributing](CONTRIBUTING.md) and the [release acceptance checklist](docs/ACCEPTANCE.md).
+See the included MIT licence; third-party software has its own terms. See [third-party notices](THIRD-PARTY.md), [contributing](CONTRIBUTING.md) and the [release acceptance checklist](docs/ACCEPTANCE.md).

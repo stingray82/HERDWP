@@ -5,7 +5,6 @@ param(
     [Parameter(Position=2)][string]$Target,
     [Alias("h","?")][switch]$Help,
     [Alias("v")][switch]$Version,
-    [switch]$Check,
     [string]$Title,
     [switch]$Pick,
     [switch]$Login,
@@ -52,15 +51,11 @@ param(
 if ($Version -or $Site -eq 'version') { Write-Host ('HerdWP ' + (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'VERSION') -Raw).Trim()); return }
 if ($Help -or $Site -in @('help','--help','/?')) {
     Write-Host @'
-HerdWP v0.9.8 - WordPress development manager for Laravel Herd
+HerdWP v0.9.9 - WordPress development manager for Laravel Herd
 
 INSTALLATION
   herdwp setup [-Config <path>]       Create private configuration
   herdwp --version                    Show version
-  herdwp self-update -Check           Check managed release
-  herdwp self-update                  Update managed installation
-  herdwp self-update -AllowPrerelease  Opt in to preview releases (also with -Check)
-  herdwp uninstall                    Remove managed application only
 
 CREATE SITES
   herdwp                              Interactive management menu
@@ -289,12 +284,7 @@ function InstallPackages($Packages) {
 $locationChanged = $false
 try {
     if ($Site -eq 'setup') { . (Join-Path $PSScriptRoot 'setup.ps1'); if (!$Config) { $Config=$env:HERDWP_CONFIG }; InvokeHerdWPSetup $Config; return }
-    if ($Site -in @('self-update','uninstall')) {
-        $managed=Join-Path $env:LOCALAPPDATA 'HerdWP\bin'
-        if ($PSScriptRoot -ine $managed -or !(Test-Path -LiteralPath (Join-Path $managed '.herdwp-managed'))) { throw 'This is a source checkout/custom installation. Use Git or the release ZIP instead.' }
-        & (Join-Path $PSScriptRoot 'install.ps1') -Check:$Check -SkipSetup -AllowPrerelease:$AllowPrerelease -Uninstall:($Site -eq 'uninstall'); return
-    }
-    if ($Check) { throw '-Check requires self-update.' }
+    if ($Site -in @('self-update','uninstall')) { throw 'Managed distribution has been removed. Use manual installation and updates; see README.md.' }
     if ($Site -eq 'selftest' -and !$Full -and !$UpgradeConfig) { RunRegression; return }
     if ($Site -eq 'validate') { if (!$Bundle) { throw 'Specify project directory.' }; $m=ReadTestSpec $Bundle; $null=GetTestChecks $m; $null=GetTestCases $m; ShowText 'Manifest and source paths passed structural validation.'; return }
     # Explicit argument > environment variable > private per-user config > legacy adjacent config.

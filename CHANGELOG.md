@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.9 (manual source distribution)
+
+- Remove remote installer, application self-update and managed uninstall.
+- Retain local setup wizard, verified WP-CLI download and core development functionality.
+- Simplify documentation for manual source installation and updates.
+
 ## v0.9.8 (update acceptance prerelease)
 
 - Explicit `self-update -AllowPrerelease` opt-in, including `-Check`; stable remains the default.

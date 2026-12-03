@@ -8,9 +8,6 @@ Run `herdwp -h` for the authoritative CLI syntax. Site names are lowercase DNS l
 | `herdwp setup -Config "path.json"` | New private configuration; refuses overwrite |
 | `herdwp -v` / `--version` / `version` | Print version |
 | `herdwp doctor` | Check environment, connection and selected SQL clients |
-| `herdwp self-update -Check` / `self-update` | Managed stable release check/update |
-| `herdwp self-update -AllowPrerelease` (optional `-Check`) | Opt in to preview releases for this invocation |
-| `herdwp uninstall` | Managed application removal, retains user data |
 | `herdwp demo [bundle]` | Create site with default or named bundle |
 | `herdwp demo -Pick` | Choose a bundle |
 | `herdwp demo -Finish` | Complete an existing local bundle installation, not project unpack |

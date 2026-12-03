@@ -98,4 +98,4 @@ From the checkout, run ` .\herdwp.cmd setup -Config "$env:TEMP\herdwp-setup-061.
 
 ## v0.9.7 documentation/distribution candidate
 
-The developer verified v0.9.6.1 with 12/12 regression suites on each of Laragon and DBngin. Engine behavior, setup, installer and fixtures are unchanged; version/help metadata is updated. Run 11 fixture suites first, then follow the [managed release acceptance checklist](docs/ACCEPTANCE.md). The GitHub lifecycle is not yet verified.
+The developer verified v0.9.6.1 with 12/12 regression suites on each of Laragon and DBngin. Engine behavior, setup, installer and fixtures are unchanged; version/help metadata is updated. The managed installer has since been removed in v0.9.9. See [manual installation smoke checks](docs/ACCEPTANCE.md).
