@@ -25,7 +25,23 @@ function GetPackage($package) {
         $slug=$package.Value
         $endpoint=if ($package.Kind -eq 'theme') {'themes'} else {'plugins'}
         $info=Invoke-RestMethod -Uri "https://api.wordpress.org/$endpoint/info/1.2/?action=$($package.Kind)_information&request%5Bslug%5D=$slug" -TimeoutSec 30
-        $version=[string]$info.version; $url=[string]$info.download_link
+        # Windows PowerShell 5.1 may return raw JSON when metadata contains
+        # property names that cannot be represented by PSObject.
+        if ($info -is [string]) {
+            try {
+                Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+                $parser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+                $parser.MaxJsonLength = [int]::MaxValue
+                $info = $parser.DeserializeObject($info)
+            } catch {
+                throw "Cannot parse WordPress.org package metadata for $slug."
+            }
+        }
+        if ($info -is [System.Collections.IDictionary]) {
+            $version=[string]$info['version']; $url=[string]$info['download_link']
+        } else {
+            $version=[string]$info.version; $url=[string]$info.download_link
+        }
         if (!$version -or !$url.StartsWith('https://')) { throw "Cannot resolve package $slug" }
     }
     if (!$RefreshPackages -and (Test-Path -LiteralPath $zip) -and (Test-Path -LiteralPath $meta)) {
